@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AES Encryption Demo</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #fef9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+    h1 {
+      color: #ff6b81;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    button {
+      background: #ff6b81;
+      border: none;
+      color: #fff;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff4757;
+    }
+    .box {
+      background: #f8f9fa;
+      border-left: 5px solid #ff6b81;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .error {
+      color: red;
+      font-weight: bold;
+    }
+    .result-section {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 AES Demo</h1>
+
+    <!-- Encrypt Form -->
+    {% if not result or result.mode != "encrypt" %}
+    <form method="POST">
+      <input type="text" name="key" placeholder="Enter secret key (16/24/32 chars)" required>
+      <textarea name="plaintext" placeholder="Enter plaintext to encrypt"></textarea>
+      <button type="submit" name="action" value="encrypt">Encrypt</button>
+    </form>
+    {% endif %}
+
+    <!-- Decrypt Form -->
+    {% if not result or result.mode != "decrypt" %}
+    <form method="POST">
+      <input type="text" name="key" placeholder="Enter secret key" required>
+      <input type="text" name="iv" placeholder="Enter IV (Base64)" required>
+      <input type="text" name="ciphertext" placeholder="Enter Ciphertext (Base64)" required>
+      <button type="submit" name="action" value="decrypt">Decrypt</button>
+    </form>
+    {% endif %}
+
+    <!-- Result Section -->
+    {% if result.error %}
+      <div class="error">{{ result.error }}</div>
+    {% endif %}
+
+    {% if result.mode == "encrypt" %}
+      <div class="result-section">
+        <div class="box"><b>IV:</b> {{ result.iv }}</div>
+        <div class="box"><b>Ciphertext:</b> {{ result.ciphertext }}</div>
+        <form method="GET">
+          <button type="submit">Encrypt Again</button>
+        </form>
+      </div>
+    {% elif result.mode == "decrypt" %}
+      <div class="result-section">
+        <div class="box"><b>Decrypted Plaintext:</b> {{ result.plaintext }}</div>
+        <form method="GET">
+          <button type="submit">Decrypt Again</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
